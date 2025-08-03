@@ -1,0 +1,22 @@
+doctype html
+html
+  head
+    title Registration
+    link(rel="stylesheet", href="/css/bootstrap.min.css")
+    link(rel="stylesheet", href="/css/styles.css")
+  body
+    .container.mt-5
+      h1 Register
+      if errors
+        .alert.alert-danger
+          ul
+            each err in errors
+              li= err.msg
+      form(method="POST", action="/register")
+        .form-group
+          label(for="name") Name
+          input#name.form-control(type="text", name="name", value=(data && data.name) || '')
+        .form-group
+          label(for="email") Email
+          input#email.form-control(type="email", name="email", value=(data && data.email) || '')
+        button.btn.btn-primary(type="submit") Submit
